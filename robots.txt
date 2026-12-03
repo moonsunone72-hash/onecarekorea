@@ -1,0 +1,29 @@
+# robots.txt — https://onecarekorea.com/
+# All search engines and AI answer engines are welcome to crawl and cite this site.
+
+User-agent: *
+Allow: /
+
+# --- AI / answer engines (explicit allow) ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://onecarekorea.com/sitemap.xml
