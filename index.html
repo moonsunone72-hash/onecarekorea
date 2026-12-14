@@ -727,7 +727,7 @@
   var twTitle = document.querySelector('meta[name="twitter:title"]');
   var twDesc = document.querySelector('meta[name="twitter:description"]');
 
-  function applyLang(lang){
+  function applyLang(lang, syncUrl){
     var t = I18N[lang] || I18N.ko;
     document.documentElement.lang = (lang === 'en' ? 'en' : 'ko');
     document.querySelectorAll('[data-i18n]').forEach(function(el){
@@ -751,27 +751,27 @@
     });
     var divider = document.querySelector('.lang .divider');
     if (divider) divider.classList.toggle('off', false);
-    try {
-      var u = new URL(window.location.href);
-      u.searchParams.set('lang', lang);
-      window.history.replaceState(null, '', u.pathname + u.search + u.hash);
-    } catch(e){}
+    if (syncUrl) {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch(e){}
+    }
   }
 
   document.querySelectorAll('.lang button').forEach(function(b){
     b.addEventListener('click', function(){
-      applyLang(b.getAttribute('data-lang'));
+      applyLang(b.getAttribute('data-lang'), true);
       window.scrollTo({top: window.scrollY, behavior: 'auto'});
     });
   });
 
   var q = '';
   try { q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase(); } catch(e){}
-  var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'ko').toLowerCase();
   var initial;
   if (q === 'en' || q === 'eng' || q === 'english') initial = 'en';
-  else if (q === 'ko' || q === 'kr' || q === 'korean') initial = 'ko';
-  else initial = (navLang.indexOf('ko') === 0) ? 'ko' : 'en';
+  else initial = 'ko';
   applyLang(initial);
 })();
 </script>
